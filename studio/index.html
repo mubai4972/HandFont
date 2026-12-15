@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data: blob:; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>笔迹 · HandFont Studio</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="11" fill="#134f51"/><g fill="none" stroke="#fff9ed" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="1.7" d="M25 7 14 13l-5.1 15.8L24 23.1 30 13Zm-15.6 21L18 19m5-11 6 6"/><circle cx="19.2" cy="17.6" r="2" fill="#fff9ed"/><path stroke="#f3bd7d" stroke-width="1.9" d="M10 29q5-.2 9.6-1.7c5.7-1.9 6.8 2.8 11.8.7"/></g></svg><strong>笔迹</strong><span>HandFont<br>Studio</span></div>
+  <nav aria-label="主导航">
+   <button data-tab="edit" class="active"><i data-i="pen"></i>试写台</button>
+   <button data-tab="lib"><i data-i="grid"></i>原稿字库</button>
+   <button data-tab="report"><i data-i="chart"></i>构建记录</button>
+  </nav>
+  <div class="right"><span class="offline" title="所有字体、照片和计算均在本机"><b></b>本地离线</span><button class="outline" id="font"><i data-i="down"></i>下载字体</button></div>
+</header>
+<main id="edit" class="screen">
+  <aside id="controls">
+    <section class="content">
+      <div class="between"><h2>书写内容</h2><label class="drop"><select id="demo" aria-label="选择示例"><option value="square">纸上的正方形</option><option value="series">从一加到十</option><option value="letter">一张便条</option><option value="blank">空白页</option><option value="custom" disabled>自定义</option></select><i data-i="chev"></i></label></div>
+      <div class="editbox">
+        <textarea id="txt" aria-label="输入要试写的内容" spellcheck="false" maxlength="16000" placeholder="写一段文字，或用 $...$ 插入行内公式"></textarea>
+        <div class="between insert">
+          <div class="row"><button id="insert" class="bare" title="插入公式或标题"><i data-i="fx"></i>插入公式</button><button id="help" class="icon" aria-label="排版帮助" title="排版帮助"><i data-i="help"></i></button></div>
+          <span id="counter"></span>
+        </div>
+      </div>
+      <div class="inlineNote" id="alert" hidden></div>
+    </section>
+    <section>
+      <div class="between"><h2>笔迹风格</h2><button id="reset" class="bare lighter"><i data-i="undo"></i>重置</button></div>
+      <div class="inkline"><span>墨色</span><div id="colors"></div><label class="picker" title="自定义墨色"><i data-i="plus"></i><input type="color" id="ink" aria-label="自定义墨色" value="#1d304c"></label></div>
+      <div id="scales"></div>
+      <button id="mathsettings" class="expander"><span><i data-i="tune"></i>公式与符号间距</span><i data-i="next"></i></button>
+    </section>
+    <section class="localtools"><button class="bare" id="save" title="保存草稿 (Ctrl+S)" aria-keyshortcuts="Control+S Meta+S"><i data-i="save"></i>保存草稿</button><span></span><button class="bare" id="open"><i data-i="folder"></i>打开草稿</button></section>
+    <input type="file" accept=".json,application/json" id="draft" hidden>
+  </aside>
+  <div class="desk">
+    <div class="bar">
+      <div class="papers row" aria-label="选择底纸">
+       <button data-paper="lined" class="selected"><i data-i="lined"></i>横线</button>
+       <button data-paper="grid"><i data-i="gridpaper"></i>方格</button>
+       <button data-paper="plain"><i data-i="blank"></i>白纸</button>
+       <button data-paper="photo"><i data-i="photo"></i>实拍</button>
+      </div>
+      <div class="row actions">
+        <button id="shuffle" class="bare"><i data-i="shuffle"></i>换个写法</button>
+        <button id="export" class="solid"><i data-i="export"></i>导出图片</button>
+      </div>
+    </div>
+    <div id="photobar" hidden>
+      <button id="pick" class="outline"><i data-i="photo"></i>导入纸张</button>
+      <input type="file" accept="image/jpeg,image/png,image/webp,image/avif" id="image" hidden>
+      <button id="calibrate" class="outline"><i data-i="frame"></i>调四角</button>
+      <label>行<input id="rows" aria-label="行数" type="number" min="1" max="65" value="6"></label>
+      <label>列<input id="cols" aria-label="列数" type="number" min="2" max="80" value="17"></label>
+      <button id="autofit" class="bare">自动识别</button>
+      <button id="samplepaper" class="bare">示例纸</button>
+      <span id="pmsg"></span>
+    </div>
+    <div class="stage" id="stage">
+      <div id="sheet"><canvas id="page" role="img" aria-label="本页手写预览"></canvas><div id="handles" hidden><canvas id="guide"></canvas></div></div>
+      <div id="loading">正在载入字库…</div>
+    </div>
+    <div class="foot">
+      <div class="row sourceInfo">
+        <button id="source" class="bare" title="查看用字来源"><span><b class="dot"></b>原迹 <strong id="real">0</strong></span><span><b class="dot o"></b>补写 <strong id="gen">0</strong></span><span id="other" hidden></span></button>
+        <button id="tint" class="icon" aria-label="按来源着色" title="按来源着色，仅预览"><i data-i="eye"></i></button>
+      </div>
+      <div class="row pages"><button class="icon" id="prev" aria-label="上一页"><i data-i="prev"></i></button><span id="pn">1 / 1</span><button class="icon" id="next" aria-label="下一页"><i data-i="next"></i></button></div>
+      <div class="row zoom"><button class="icon" id="less" aria-label="缩小"><i data-i="minus"></i></button><button id="fit" title="适应窗口">100%</button><button class="icon" id="more" aria-label="放大"><i data-i="plus"></i></button><button class="icon" id="full" title="全屏预览" aria-label="全屏预览"><i data-i="expand"></i></button></div>
+    </div>
+  </div>
+</main>
+<main id="lib" class="screen" hidden>
+  <div class="wrap">
+   <div class="pagehead"><div><div class="kicker">HANDWRITING ARCHIVE</div><h1>原稿字库</h1><p id="libcount"></p></div>
+    <div class="row"><button class="solid" id="batch"><i data-i="gridpaper"></i>补字纸</button><button class="outline" id="hand"><i data-i="pen"></i>手写补字</button><label class="search"><i data-i="search"></i><input id="query" type="search" placeholder="查字或粘贴一段文字" aria-label="在字库中查字" maxlength="200"></label></div>
+   </div>
+   <div class="library">
+    <div class="bank panel">
+      <div class="row filters"><button data-filter="raw" class="selected">原稿字</button><button data-filter="multi">多种写法</button><button data-filter="num">字母与符号</button><button data-filter="auto">算法补写</button><button data-filter="doc">当前用字</button></div>
+      <div id="matrix"></div>
+      <div class="between navbank"><span id="found"></span><div class="row"><button class="icon" id="lb" aria-label="上一组"><i data-i="prev"></i></button><span id="lpage"></span><button class="icon" id="lf" aria-label="下一组"><i data-i="next"></i></button></div></div>
+    </div>
+    <section class="panel detail" id="glyphDetail"></section>
+   </div>
+  </div>
+</main>
+<main id="report" class="screen" hidden><div class="wrap" id="training"></div></main>
+<dialog id="dialog" aria-labelledby="dialtitle">
+  <div class="between dialhead"><h2 id="dialtitle"></h2><button class="icon" id="close" aria-label="关闭"><i data-i="close"></i></button></div>
+  <div id="dialbody"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<noscript>需要在浏览器中启用 JavaScript 才能试写。</noscript>
+<script type="application/json" id="assets">/*ASSETS*/</script>
+<script>/*LOGIC*/</script>
+</body>
+</html>

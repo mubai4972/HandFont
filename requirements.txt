@@ -1,0 +1,11 @@
+numpy>=1.24
+scipy>=1.10
+opencv-contrib-python>=4.8      # 需要 cv2.aruco（4.7+ 主包也带）
+scikit-image>=0.21
+fonttools>=4.47                 # 需要 otlLib.builder.buildMathTable
+Pillow>=10
+requests>=2.28                  # AI Agent 调用接口
+# 可选
+# gradio>=4                     # 图形界面：python -m handfont ui
+# mcp                           # MCP Server（Claude Desktop / Cursor 等调用），1.x/2.x 均可
+# brotli                        # 输出 WOFF2

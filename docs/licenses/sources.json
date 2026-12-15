@@ -1,0 +1,49 @@
+{
+  "MakeMeAHanzi-COPYING.txt": {
+    "source": "https://raw.githubusercontent.com/skishore/makemeahanzi/bddc96d41bef78427ed0e034e9f7e31d71fd1b92/COPYING",
+    "bytes": 1016,
+    "sha256": "26fa6b699b32401de4b75a4af574c2e0a99b3df6cb12df9313d257ee4634359c",
+    "git_blob_sha1": "2ad3382323b3ab508c06da79fde586713ddfbc2a"
+  },
+  "APL/english/ARPHICPL.TXT": {
+    "source": "https://raw.githubusercontent.com/skishore/makemeahanzi/bddc96d41bef78427ed0e034e9f7e31d71fd1b92/APL/english/ARPHICPL.TXT",
+    "bytes": 6901,
+    "sha256": "3a5e90c0957524a89e48203febcd4492ca4393678abaa7e5b4d70f3ff32b386d",
+    "git_blob_sha1": "c1aba41d3f5f38b323dbc4234aa3cf83c7a40faf"
+  },
+  "APL/zh_CN.UTF-8/ARPHICPL.TXT": {
+    "source": "https://raw.githubusercontent.com/skishore/makemeahanzi/bddc96d41bef78427ed0e034e9f7e31d71fd1b92/APL/zh_CN.UTF-8/ARPHICPL.TXT",
+    "bytes": 5806,
+    "sha256": "1038e6570c1454456cae551164d0a8e41c638fb4841ff9f37d257307e5febbd4",
+    "git_blob_sha1": "7278ff3bb6ae3f76d9b7b333b1d633292b9fc3e7"
+  },
+  "APL/zh_TW.UTF-8/ARPHICPL.TXT": {
+    "source": "https://raw.githubusercontent.com/skishore/makemeahanzi/bddc96d41bef78427ed0e034e9f7e31d71fd1b92/APL/zh_TW.UTF-8/ARPHICPL.TXT",
+    "bytes": 5812,
+    "sha256": "7f709381dd578588d8c5b32ee2c9fa2a4995b991ed120605075fe6d2c7951e2a",
+    "git_blob_sha1": "d580d814c452dd7e625eae8d910ca8b2fca9ef44"
+  },
+  "MakeMeAHanzi-LGPL.txt": {
+    "source": "https://raw.githubusercontent.com/skishore/makemeahanzi/bddc96d41bef78427ed0e034e9f7e31d71fd1b92/LGPL",
+    "bytes": 9767,
+    "sha256": "eeb6fd06beac4a94a12ffb66876ecd6af68d5b6f38650d5f11aa90125933098b",
+    "git_blob_sha1": "0a9605dc2e9edc209df6230f0dd0695e0c197799"
+  },
+  "GNU-GPL-3.0.txt": {
+    "source": "https://www.gnu.org/licenses/gpl-3.0.txt",
+    "bytes": 35149,
+    "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+  },
+  "DejaVu-2.37-LICENSE.txt": {
+    "source": "https://raw.githubusercontent.com/dejavu-fonts/dejavu-fonts/version_2_37/LICENSE",
+    "bytes": 8816,
+    "sha256": "7a083b136e64d064794c3419751e5c7dd10d2f64c108fe5ba161eae5e5958a93",
+    "git_blob_sha1": "df52c1709bea171104d41bf084313ea434858423"
+  },
+  "jieba-MIT.txt": {
+    "source": "https://raw.githubusercontent.com/fxsjy/jieba/67fa2e36e72f69d9134b8a1037b83fbb070b9775/LICENSE",
+    "bytes": 1075,
+    "sha256": "18ba0984839f85853b29fadaf992f7dba8fd0ca0fbeae34de2b8735222dc7a37",
+    "git_blob_sha1": "9d7e66b431461c785329a1b52199d4207daefacc"
+  }
+}
